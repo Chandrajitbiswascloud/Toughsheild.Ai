@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Toughshield.Ai Guardian</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <div class="popup-container">
+        <!-- Header -->
+        <header>
+            <div class="logo-area">
+                <span class="shield-logo">🛡️</span>
+                <div>
+                    <h2>TOUGHSHIELD.AI</h2>
+                    <span class="version-tag">GUARDIAN SHIELD v1.0</span>
+                </div>
+            </div>
+            <div class="conn-indicator" id="conn-indicator" title="Checking backend connectivity...">
+                <span class="conn-dot"></span>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="tab-navigation">
+            <button class="nav-tab active" id="tab-site" data-target="site-panel">Website</button>
+            <button class="nav-tab" id="tab-message" data-target="message-panel">Message</button>
+            <button class="nav-tab" id="tab-privacy" data-target="privacy-panel">Privacy</button>
+            <button class="nav-tab" id="tab-stats" data-target="stats-panel">Shield Stats</button>
+        </nav>
+
+        <!-- Main Content Panels -->
+        <main class="content-panels">
+            <!-- 1. Website Checker Panel -->
+            <div class="panel active" id="site-panel">
+                <div class="panel-card active-tab-info">
+                    <span class="card-label">Active Webpage</span>
+                    <div class="url-display" id="currentUrl">Querying active browser tab...</div>
+                </div>
+
+                <div class="risk-meter-container" id="url-gauge-container" style="display: none;">
+                    <div class="risk-gauge">
+                        <div class="gauge-fill" id="url-gauge-fill"></div>
+                        <div class="gauge-center">
+                            <span class="gauge-value" id="url-risk-value">0%</span>
+                            <span class="gauge-label">RISK LEVEL</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scan-result" id="urlResult">
+                    <div class="result-placeholder">Click analyze to scan the page against the heuristics and AI model.</div>
+                </div>
+
+                <button class="action-btn" id="checkUrl">
+                    <span>Analyze Website</span>
+                </button>
+            </div>
+
+            <!-- 2. Message Scanner Panel -->
+            <div class="panel" id="message-panel">
+                <div class="form-group">
+                    <label class="card-label" for="messageInput">Analyze Suspicious Message</label>
+                    <textarea id="messageInput" placeholder="Paste sms, urgent support requests, or suspicious emails here..." rows="4"></textarea>
+                    <div class="char-counter"><span id="char-count">0</span> chars</div>
+                </div>
+
+                <div class="risk-meter-container" id="msg-gauge-container" style="display: none;">
+                    <div class="risk-gauge">
+                        <div class="gauge-fill" id="msg-gauge-fill"></div>
+                        <div class="gauge-center">
+                            <span class="gauge-value" id="msg-risk-value">0%</span>
+                            <span class="gauge-label">SCAM PROBABILITY</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scan-result" id="messageResult">
+                    <div class="result-placeholder">Enter text above to parse keywords and trigger classification model checks.</div>
+                </div>
+
+                <button class="action-btn" id="checkMessage">
+                    <span>Analyze Content</span>
+                </button>
+            </div>
+
+            <!-- 3. Privacy Shield Panel -->
+            <div class="panel" id="privacy-panel">
+                <div class="panel-card toggle-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <span class="card-label" style="margin-bottom: 0;">Cookie Tracker Blocker</span>
+                            <span style="font-size: 0.65rem; color: var(--text-secondary); display: block;">Intercept analytical & ad scripts</span>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="cookie-blocker-toggle" checked>
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="panel-card count-card">
+                    <div style="display: flex; align-items: center; justify-content: space-between;">
+                        <span class="card-label" style="margin-bottom: 0;">Shield Status</span>
+                        <div style="font-family: 'Outfit', sans-serif; font-size: 0.95rem; font-weight: 700; color: var(--accent-red);" id="blocked-count-badge">0 Blocked</div>
+                    </div>
+                </div>
+
+                <div class="scan-result blocked-cookies-list-container" style="max-height: 110px; overflow-y: auto; display: block; padding: 6px;">
+                    <div class="blocked-cookies-list" id="blocked-cookies-list">
+                        <div class="result-placeholder">No trackers blocked yet.</div>
+                    </div>
+                </div>
+
+                <button class="action-btn clear-logs-btn" id="clearCookiesLogs" style="background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.25); color: var(--accent-red); box-shadow: none;">
+                    <span>Clear Blocked History</span>
+                </button>
+            </div>
+
+            <!-- 3. Shield Statistics Panel -->
+            <div class="panel" id="stats-panel">
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <span class="stat-icon">🎣</span>
+                        <div class="stat-count" id="local-phish-count">24</div>
+                        <span class="stat-name">Phishing Blocked</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-icon">💬</span>
+                        <div class="stat-count" id="local-scam-count">18</div>
+                        <span class="stat-name">Scams Intercepted</span>
+                    </div>
+                </div>
+                <div class="stats-footer-note">
+                    Guardian Shield runs client-side triggers locally to instantly flag wallet drainers, spoof domains, and password phishing templates.
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Popup interaction JavaScript -->
+    <script src="js/popup.js"></script>
+</body>
+</html>
