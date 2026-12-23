@@ -23,6 +23,41 @@ Toughshield.Ai follows an **Observe → Analyze → Decide → Act** pipeline to
 
 ---
 
+## Architecture
+
+```mermaid
+flowchart LR
+  TAB["Web Page & Cookies"]
+
+  subgraph Ext["Chrome Extension (Manifest V3)"]
+    PAGE["content.js (URL / Text / Form Checks)"]
+    COOK["background.js (Cookie Shield)"]
+    POP["popup.js"]
+  end
+
+  subgraph Flask["Flask Backend (app.py :5000)"]
+    URLS["POST /analyze-url"]
+    MSGS["POST /analyze-message"]
+    WALL["POST /analyze-wallet (heuristics)"]
+    STAT["GET /stats"]
+    DASH["GET / (dashboard.html)"]
+  end
+
+  subgraph Models["Saved ML Models"]
+    PM["phishing_model.pkl"]
+    MM["message_model.pkl"]
+  end
+
+  TAB <--> PAGE
+  TAB <-->|"blocks trackers"| COOK
+  POP --> URLS & MSGS & STAT
+  URLS --> PM
+  MSGS --> MM
+  STAT --> DASH
+```
+
+---
+
 ## Project Structure
 
 ```text
@@ -42,10 +77,10 @@ Toughshield.Ai follows an **Observe → Analyze → Decide → Act** pipeline to
     │       ├── content.js         # Page inspection & warning injection
     │       └── popup.js           # Extension popup logic
     └── backend/                   # Flask ML API & Dashboard
-        ├── app.py                 # API routes & risk engine server
+        ├── app.py                 # API routes (loads .pkl models directly)
         ├── test_app.py            # Backend tests
         ├── requirements.txt       # Python dependencies
-        ├── detectors/             # URL, message, wallet/key & risk engine modules
+        ├── detectors/             # Standalone URL, message, key & risk modules
         ├── models/                # Trained phishing_model.pkl & message_model.pkl
         ├── templates/ & static/   # Web dashboard UI
         └── training/              # CSV datasets & model training scripts
